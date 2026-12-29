@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaker test</title>
+<meta name="description" content="Pink noise, test tones, a sweep, bass steps and a polarity check for loudspeakers, made with Faust.">
+<link rel="stylesheet" href="style.css">
+<style>main{max-width:860px;margin:0 auto;padding:32px 16px}h1{font-weight:500;letter-spacing:-.03em;line-height:1.1}a{color:inherit}</style>
+</head>
+<body>
+<main>
+<h1>Speaker test</h1>
+<p>Turn the volume all the way down first. Test tones are harder on ears and tweeters than music.</p>
+<div class="akpa" id="speaker-test"></div>
+<p>Made with <a href="https://faust.grame.fr/">Faust</a> by <a href="https://akari-events.de/en/">Akari Events</a>, Berlin. <a href="https://github.com/akarievents/speaker-test">Source</a></p>
+</main>
+<script src="testtones.wasm.js"></script>
+<script src="speaker-test.js"></script>
+<script>
+const en = new URLSearchParams(location.search).get('lang') !== 'de';
+document.documentElement.lang = en ? 'en' : 'de';
+const box = document.getElementById('speaker-test');
+box.innerHTML = akLautsprecherHTML(en, 'st');
+akLautsprecher(box, en);
+</script>
+</body>
+</html>
